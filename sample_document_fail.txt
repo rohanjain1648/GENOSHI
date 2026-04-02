@@ -1,0 +1,17 @@
+MARINE INSURANCE DOCUMENT
+
+Policy: 
+Vessel: Unknown Ship Not In Registry
+Period: From December 31, 2024 to January 1, 2024
+Coverage: -$500,000.00
+
+INVALID DATA DOCUMENT
+This document contains intentionally invalid data for testing:
+- Missing policy number
+- Vessel not in approved registry
+- End date before start date
+- Negative insured value
+
+Additional Notes:
+This is a test document designed to fail all validation rules.
+Do not use for actual insurance purposes.
