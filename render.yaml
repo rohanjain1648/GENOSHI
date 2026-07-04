@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: genoshi
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false  # Set manually in Render dashboard
+      - key: DEMO_MODE
+        value: "false"
+      - key: LOG_LEVEL
+        value: "INFO"
+      - key: MAX_RETRIES
+        value: "3"
+      - key: VESSEL_REGISTRY_PATH
+        value: "./valid_vessels.json"
+      - key: AI_MODEL_NAME
+        value: "gemini-1.5-flash"
+      - key: AI_TIMEOUT
+        value: "30.0"
+      - key: CIRCUIT_BREAKER_THRESHOLD
+        value: "5"
+      - key: CIRCUIT_BREAKER_TIMEOUT
+        value: "60"
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+    healthCheckPath: /health
